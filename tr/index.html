@@ -10,6 +10,12 @@
 <link rel="canonical" href="https://pillowbrawl.com/tr/">
 <link rel="alternate" hreflang="en" href="https://pillowbrawl.com/">
 <link rel="alternate" hreflang="tr" href="https://pillowbrawl.com/tr/">
+<link rel="alternate" hreflang="de" href="https://pillowbrawl.com/de/">
+<link rel="alternate" hreflang="es" href="https://pillowbrawl.com/es/">
+<link rel="alternate" hreflang="fr" href="https://pillowbrawl.com/fr/">
+<link rel="alternate" hreflang="pt" href="https://pillowbrawl.com/pt/">
+<link rel="alternate" hreflang="it" href="https://pillowbrawl.com/it/">
+<link rel="alternate" hreflang="id" href="https://pillowbrawl.com/id/">
 <link rel="alternate" hreflang="ja" href="https://pillowbrawl.com/ja/">
 <link rel="alternate" hreflang="x-default" href="https://pillowbrawl.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -406,7 +412,7 @@ if(!T[start]) start=(navigator.language||"en").slice(0,2).toLowerCase();
 setLang(start);
 (function(){const w=document.getElementById("lsw"),btn=document.getElementById("lang-btn");
  btn.addEventListener("click",e=>{e.stopPropagation();const o=w.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
- document.querySelectorAll("#lang-menu button").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.l);w.classList.remove("open");btn.setAttribute("aria-expanded","false")}));
+ document.querySelectorAll("#lang-menu button").forEach(b=>b.addEventListener("click",()=>{const P={en:"/",tr:"/tr/",de:"/de/",es:"/es/",fr:"/fr/",pt:"/pt/",it:"/it/",id:"/id/",ja:"/ja/"};try{localStorage.setItem("pb_lang",b.dataset.l)}catch(e){}if(P[b.dataset.l]&&location.pathname!==P[b.dataset.l]){location.href=P[b.dataset.l];return}setLang(b.dataset.l);w.classList.remove("open");btn.setAttribute("aria-expanded","false")}));
  document.addEventListener("click",()=>{w.classList.remove("open");btn.setAttribute("aria-expanded","false")});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")w.classList.remove("open")});})();
 </script>

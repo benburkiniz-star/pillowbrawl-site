@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<script>window.PB_FORCE="de"</script>
+<title>Pillow Brawl — Online-Kissenschlacht-Spiel mit Freunden</title>
+<meta name="description" content="Pillow Brawl ist eine schnelle Online-Kissenschlacht fürs iPhone: Raum erstellen, Code an Freunde schicken und 1 gegen 1 oder zu fünft kämpfen. 10 Helden – und Vorsicht, Mama kommt!">
+<link rel="canonical" href="https://pillowbrawl.com/de/">
+<link rel="alternate" hreflang="en" href="https://pillowbrawl.com/">
+<link rel="alternate" hreflang="tr" href="https://pillowbrawl.com/tr/">
+<link rel="alternate" hreflang="de" href="https://pillowbrawl.com/de/">
+<link rel="alternate" hreflang="es" href="https://pillowbrawl.com/es/">
+<link rel="alternate" hreflang="fr" href="https://pillowbrawl.com/fr/">
+<link rel="alternate" hreflang="pt" href="https://pillowbrawl.com/pt/">
+<link rel="alternate" hreflang="it" href="https://pillowbrawl.com/it/">
+<link rel="alternate" hreflang="id" href="https://pillowbrawl.com/id/">
+<link rel="alternate" hreflang="ja" href="https://pillowbrawl.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://pillowbrawl.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#24115c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pillow Brawl">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://pillowbrawl.com/de/">
+<meta property="og:title" content="Pillow Brawl — Online-Kissenschlacht-Spiel mit Freunden">
+<meta property="og:description" content="Pillow Brawl ist eine schnelle Online-Kissenschlacht fürs iPhone: Raum erstellen, Code an Freunde schicken und 1 gegen 1 oder zu fünft kämpfen. 10 Helden – und Vorsicht, Mama kommt!">
+<meta property="og:image" content="https://pillowbrawl.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pillow Brawl — Online-Kissenschlacht-Spiel mit Freunden">
+<meta name="twitter:description" content="Pillow Brawl ist eine schnelle Online-Kissenschlacht fürs iPhone: Raum erstellen, Code an Freunde schicken und 1 gegen 1 oder zu fünft kämpfen. 10 Helden – und Vorsicht, Mama kommt!">
+<meta name="twitter:image" content="https://pillowbrawl.com/img/og.jpg">
+<link rel="icon" href="img/icon.jpg">
+<link rel="apple-touch-icon" href="img/icon.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pillow Brawl", "alternateName": "Yastık Savaşı", "url": "https://pillowbrawl.com/", "image": "https://pillowbrawl.com/img/og.jpg", "description": "Pillow Brawl is a fast online pillow-fight arena game for iPhone and Android. 10 heroes, 4 game modes, 12 arenas, 5-player matches — and watch out, Mom's coming!", "genre": ["Action", "Multiplayer", "Party"], "gamePlatform": ["iOS", "Android"], "operatingSystem": "iOS, Android", "applicationCategory": "Game", "playMode": "MultiPlayer", "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 5}, "inLanguage": ["en", "tr", "de", "es", "fr", "pt", "it", "id", "ja"], "installUrl": "https://apps.apple.com/app/id6839487394", "sameAs": ["https://www.instagram.com/pillowbrawlgame", "https://apps.apple.com/app/id6839487394"]}</script>
+<style>
+/* VOICE: loud, playful, a bit cheeky — a sleepover that got out of hand
+   IDEA: lights out in the bedroom; the title glows like a night-light and the heroes line up on the bed
+   COLOUR and TYPE: night purple, night-light yellow, bubblegum pink; Archivo Black for shouting, Poppins for talking
+   LAYOUT: one tall scroll — hero with the line-up, a ticker, numbers, the "Mom's coming" twist, gallery, follow */
+@font-face{font-family:"Archivo Black";src:url(fonts/ArchivoBlack-Regular.ttf);font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/Poppins-Bold.ttf);font-weight:700;font-display:swap}
+:root{--night:#1b0f47;--deep:#2b1461;--mid:#4b2aa8;--yel:#ffe36b;--pink:#ff4f8a;--sky:#6fd3ff;--ink:#fff;--soft:#cfc4ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;color:var(--ink);background:var(--night);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.shout{font-family:"Archivo Black","Poppins",sans-serif;font-weight:400;letter-spacing:.01em;line-height:.95;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---------- nav ---------- */
+nav{position:absolute;inset:0 0 auto 0;z-index:5;padding:16px 0}
+nav .wrap{display:flex;align-items:center;gap:12px}
+nav img{width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 3px #fff3}
+nav b{font-family:"Archivo Black";font-weight:400;font-size:18px;letter-spacing:.04em}
+nav .sp{flex:1}
+.lsw{position:relative}
+#lang-btn{display:flex;align-items:center;gap:7px;font:inherit;font-size:14px;color:#fff;background:#ffffff1f;border:2px solid #ffffff40;border-radius:999px;padding:7px 13px;cursor:pointer}
+#lang-btn:hover{background:#ffffff33}
+#lang-btn .car{transition:transform .2s}
+.lsw.open #lang-btn .car{transform:rotate(180deg)}
+.lmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:170px;background:#2a1760;border:2px solid #ffffff33;border-radius:16px;padding:6px;box-shadow:0 14px 40px #0008;display:none;z-index:20}
+.lsw.open .lmenu{display:block}
+.lmenu button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;color:#fff;background:none;border:0;border-radius:10px;padding:9px 12px;cursor:pointer}
+.lmenu button:hover{background:#ffffff1f}
+.lmenu button.on{background:#ffb51f;color:#2a1760}
+.pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;background:var(--pink);border-radius:999px;padding:9px 16px;box-shadow:0 4px 0 #b3204f}
+.pill:active{transform:translateY(3px);box-shadow:0 1px 0 #b3204f}
+@media (max-width:560px){nav b{display:none}nav .wrap{gap:8px}.pill{font-size:12px;padding:8px 12px}#lang-btn{font-size:13px;padding:6px 9px}}
+
+/* ---------- hero ---------- */
+header{position:relative;padding:110px 0 0;max-width:100vw;background:
+  radial-gradient(900px 500px at 50% 8%,#6a3fe0 0%,transparent 60%),
+  linear-gradient(#24115c,#3a1c8f 55%,#5a2fc0);overflow:hidden}
+.stars{position:absolute;inset:0;background-image:
+  radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 28% 9%,#fff 50%,transparent 51%),
+  radial-gradient(3px 3px at 44% 22%,#ffe36b 50%,transparent 51%),radial-gradient(2px 2px at 63% 12%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 78% 26%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 90% 10%,#ffe36b 50%,transparent 51%),
+  radial-gradient(2px 2px at 6% 40%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 95% 42%,#fff 50%,transparent 51%);animation:tw 3.5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+.lights{position:absolute;left:-2%;right:-2%;top:78px;height:60px;pointer-events:none}
+.lights svg{width:100%;height:100%;overflow:visible}
+.bulb{animation:glow 2.4s ease-in-out infinite alternate}
+.bulb:nth-child(odd){animation-delay:1.2s}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.hero{position:relative;text-align:center}
+h1{font-size:clamp(54px,12.5vw,168px);margin-top:26px;filter:drop-shadow(0 10px 0 #14093a)}
+h1 span{display:block;-webkit-text-stroke:clamp(3px,.55vw,8px) #2b1461;paint-order:stroke fill}
+h1 .a{color:var(--yel)}
+h1 .b{color:var(--pink);margin-top:-.04em;padding-bottom:.17em}
+.tag{font-size:clamp(17px,2.3vw,26px);max-width:760px;margin:22px auto 0;color:#fff;text-shadow:0 2px 0 #14093a}
+.stores{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:28px 0 6px}
+.store{display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;background:#120a33;border:3px solid #ffffff2e;border-radius:18px;padding:11px 20px 11px 16px;min-width:210px;box-shadow:0 6px 0 #0a0520}
+.store svg{width:30px;height:30px;flex:none}
+.store.live{border-color:#ffd34a;box-shadow:0 6px 0 #0a0520,0 0 22px #ffd34a66;animation:pulse 2.2s ease-in-out infinite}.store.live:hover{transform:translateY(-2px)}@keyframes pulse{50%{box-shadow:0 6px 0 #0a0520,0 0 34px #ffd34aaa}}
+.store small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--yel)}
+.store strong{display:block;font-family:"Archivo Black";font-weight:400;font-size:19px;line-height:1.1}
+.lineup{position:relative;display:flex;justify-content:center;align-items:flex-end;margin:34px auto 0;max-width:1240px;padding:0 6px;height:clamp(190px,34vw,430px)}
+.lineup img{height:100%;width:auto;margin:0 -3.9%;filter:drop-shadow(0 14px 10px #0008);transform-origin:50% 100%;animation:bob 2.6s ease-in-out infinite}
+.lineup img:nth-child(2n){animation-delay:-.9s;height:92%}
+.lineup img:nth-child(3n){animation-delay:-1.7s}
+.lineup img:nth-child(5){height:106%;z-index:2}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}
+.bed{height:54px;background:linear-gradient(#ff8fb5,#ff5c94);border-top:8px solid #fff;border-radius:50% 50% 0 0/26px 26px 0 0;margin-top:-34px;position:relative;z-index:3}
+@media (max-width:640px){
+.lineup{display:grid;grid-template-columns:repeat(5,1fr);height:auto;padding:0 4px;margin-top:26px}
+.lineup img,.lineup img:nth-child(2n),.lineup img:nth-child(5){height:auto;width:132%;margin:0 0 0 -16%;display:block}
+.lineup img:nth-child(n+6){margin-top:-150%;position:relative;z-index:3}
+.lineup img:nth-child(-n+5){transform:scale(.92);transform-origin:50% 100%;animation:none}
+.tag{margin-top:40px!important}.lineup img:nth-child(n+6){left:3%}
+}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--yel);color:#2b1461;overflow:hidden;white-space:nowrap;border-block:6px solid #2b1461;transform:rotate(-1.2deg) scale(1.03);margin:-6px 0 0;position:relative;z-index:4}
+.ticker div{display:inline-block;padding:12px 0;animation:roll 26s linear infinite;font-family:"Archivo Black";font-weight:400;font-size:clamp(18px,2.6vw,30px);text-transform:uppercase}
+.ticker i{font-style:normal;color:var(--pink);margin:0 .7em}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:84px 0}
+h2{font-size:clamp(34px,6vw,72px);color:var(--yel);filter:drop-shadow(0 6px 0 #0d0630)}
+h2 em{font-style:normal;color:var(--pink)}
+.lead{font-size:clamp(16px,1.9vw,21px);color:var(--soft);max-width:640px;margin-top:14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media (max-width:900px){.nums{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.nums{grid-template-columns:1fr}}
+.num{background:linear-gradient(160deg,#3a1f96,#2a1470);border:3px solid #ffffff1c;border-radius:26px;padding:24px 24px 26px;position:relative;overflow:hidden;transition:transform .2s}
+.num:hover{transform:translateY(-6px) rotate(-1deg)}
+.num .n{font-family:"Archivo Black";font-weight:400;font-size:74px;line-height:1;color:var(--yel);-webkit-text-stroke:3px #1b0f47;paint-order:stroke fill}
+.num:nth-child(3n+2) .n{color:var(--pink)}
+.num:nth-child(3n) .n{color:var(--sky)}
+.num h3{font-family:"Archivo Black";font-weight:400;font-size:22px;text-transform:uppercase;margin-top:8px}
+.num p{font-size:15px;color:var(--soft);margin-top:6px}
+
+.mom{background:linear-gradient(#ff4f8a,#d92f6d);position:relative}
+.mom::before,.mom::after{content:"";position:absolute;left:0;right:0;height:40px;background:var(--night)}
+.mom::before{top:-1px;clip-path:polygon(0 0,100% 0,100% 100%,0 0)}
+.mom::after{bottom:-1px;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.mom .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.mom h2{color:#fff}
+.mom h2 em{color:var(--yel)}
+.mom .lead{color:#ffe6ef}
+.mom ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.mom li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;margin-top:14px;font-size:17px}
+.mom li::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--yel);color:#2b1461;display:grid;place-items:center;font-family:"Archivo Black";font-weight:400}
+.shot{border-radius:26px;border:6px solid #fff;box-shadow:0 18px 0 #0003,0 30px 60px #0006;transform:rotate(2.5deg);width:100%;display:block}
+@media (max-width:860px){.mom .wrap{grid-template-columns:1fr}}
+
+.vid{width:100%;display:block;margin-top:36px;border-radius:24px;border:4px solid #ffffff26;background:#000;aspect-ratio:16/9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.grid img{width:100%;display:block;border-radius:20px;border:4px solid #ffffff26;transition:transform .2s}
+.grid img:hover{transform:scale(1.035) rotate(-1deg);border-color:var(--yel)}
+@media (max-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+
+.follow{text-align:center;background:radial-gradient(700px 320px at 50% 0,#5a2fc0,transparent 70%)}
+.follow .lead{margin-inline:auto}
+.big{display:inline-flex;align-items:center;gap:12px;margin-top:28px;font-family:"Archivo Black";font-weight:400;font-size:clamp(18px,2.6vw,26px);text-decoration:none;text-transform:uppercase;color:#2b1461;background:var(--yel);padding:18px 34px;border-radius:999px;box-shadow:0 8px 0 #c79a1a}
+.big:active{transform:translateY(5px);box-shadow:0 3px 0 #c79a1a}
+
+footer{background:#120a33;padding:34px 0 44px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+footer a{text-decoration:none;border-bottom:2px solid #ffffff33}
+footer a:hover{color:#fff;border-color:var(--yel)}
+footer .sp{flex:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+
+.heroes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+@media (max-width:1000px){.heroes{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.heroes{grid-template-columns:repeat(2,1fr);gap:12px}}
+.hero{position:relative;border-radius:24px;padding:0 14px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 55%,#2a1470),#22105c 78%);border:3px solid color-mix(in srgb,var(--c) 60%,#ffffff22);overflow:hidden;transition:transform .2s;text-align:center}
+.hero:hover{transform:translateY(-6px) rotate(-1deg)}
+.hero .pic{height:190px;margin:0 -14px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 75%,#ffffff30,transparent 62%)}
+.hero .pic img{height:118%;width:auto;margin-bottom:-18%;filter:drop-shadow(0 8px 6px #0007)}
+.hero h3{font-family:"Archivo Black";font-weight:400;font-size:20px;text-transform:uppercase;margin-top:12px;line-height:1.1}
+.hero p{font-size:13.5px;color:var(--soft);margin-top:6px;min-height:2.6em;line-height:1.3}
+.hero .pw{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:999px;background:#0d063099;font-size:12.5px;font-weight:700;color:var(--yel);border:2px solid #ffffff1c}
+.hero .pw i{font-style:normal;color:#fff;opacity:.7;margin-right:4px;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em}
+@media (max-width:620px){.hero .pic{height:150px}.hero h3{font-size:16px}.hero p{font-size:12.5px}}
+
+/* ---------- costumes ---------- */
+.cos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+@media (max-width:1000px){.cos{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:620px){.cos{grid-template-columns:repeat(2,1fr);gap:10px}}
+.co{position:relative;border-radius:22px;padding:0 10px 14px;text-align:center;overflow:hidden;background:radial-gradient(120% 70% at 50% 70%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%),linear-gradient(180deg,#2e1773,#1d0d52);border:3px solid color-mix(in srgb,var(--c) 55%,#ffffff18);transition:transform .2s}
+.co:hover{transform:translateY(-6px)}
+.co .pic{height:200px;display:flex;align-items:flex-end;justify-content:center;margin:0 -10px}
+.co .pic img{height:96%;width:auto;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 70%,transparent)) drop-shadow(0 8px 6px #0008)}
+.co .tag{position:absolute;z-index:3;left:10px;top:10px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:var(--rc);color:#fff;border:2px solid #1b0f47;box-shadow:inset 0 2px 0 #ffffff55}
+.co h3{font-family:"Archivo Black";font-weight:400;font-size:16px;text-transform:uppercase;margin-top:8px;line-height:1.1}
+.co p{font-size:12.5px;color:var(--soft);margin-top:4px}
+.co .spark{position:absolute;z-index:2;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--c);opacity:0;animation:tw 2.6s infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@media (max-width:620px){.co .pic{height:160px}.co h3{font-size:14px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <img src="img/icon.jpg" alt="Pillow Brawl">
+  <b data-t="name">PILLOW BRAWL</b>
+  <span class="sp"></span>
+  <div class="lsw" id="lsw"><button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></svg><span id="lang-cur">English</span><svg class="car" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button><div class="lmenu" id="lang-menu" role="listbox"><button type="button" role="option" data-l="en">English</button><button type="button" role="option" data-l="tr">Türkçe</button><button type="button" role="option" data-l="de">Deutsch</button><button type="button" role="option" data-l="es">Español</button><button type="button" role="option" data-l="fr">Français</button><button type="button" role="option" data-l="pt">Português</button><button type="button" role="option" data-l="it">Italiano</button><button type="button" role="option" data-l="id">Indonesia</button><button type="button" role="option" data-l="ja">日本語</button></div></div>
+  <a class="pill" href="https://www.instagram.com/pillowbrawlgame" target="_blank" rel="noopener">@pillowbrawlgame</a>
+</div></nav>
+
+<header>
+  <div class="stars"></div>
+  <div class="lights"><svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0 6 Q125 52 250 14 T500 14 T750 14 T1000 6" fill="none" stroke="#14093a" stroke-width="2"/>
+    <g><circle class="bulb" cx="60" cy="27" r="6" fill="#ffe36b"/><circle class="bulb" cx="150" cy="33" r="6" fill="#ff8fb5"/><circle class="bulb" cx="230" cy="19" r="6" fill="#6fd3ff"/><circle class="bulb" cx="330" cy="30" r="6" fill="#ffe36b"/><circle class="bulb" cx="420" cy="30" r="6" fill="#ff8fb5"/><circle class="bulb" cx="500" cy="15" r="6" fill="#6fd3ff"/><circle class="bulb" cx="590" cy="31" r="6" fill="#ffe36b"/><circle class="bulb" cx="680" cy="29" r="6" fill="#ff8fb5"/><circle class="bulb" cx="770" cy="17" r="6" fill="#6fd3ff"/><circle class="bulb" cx="860" cy="32" r="6" fill="#ffe36b"/><circle class="bulb" cx="945" cy="24" r="6" fill="#ff8fb5"/></g></svg></div>
+  <div class="hero wrap">
+    <h1 class="shout"><span class="a" data-t="t1">PILLOW</span><span class="b" data-t="t2">BRAWL</span></h1>
+    <p class="tag" data-t="tag">Lights out. Pillows up. The wildest online pillow fight on your phone.</p>
+    <div class="stores">
+      <a class="store live" href="https://apps.apple.com/app/id6839487394" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.2-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.9 5.2c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small data-t="dl">Download now</small><strong>App Store</strong></span></a>
+      <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small data-t="soon">Coming soon</small><strong>Google Play</strong></span></span>
+    </div>
+  </div>
+  <div class="lineup" aria-hidden="true">
+    <img src="img/c_gececi.webp" alt="Gececi — Pillow Brawl hero"><img src="img/c_kabus.webp" alt="Kabus — Pillow Brawl hero"><img src="img/c_robo.webp" alt="Robo — Pillow Brawl hero"><img src="img/c_bigudi.webp" alt="Bigudi Teyze — Pillow Brawl hero"><img src="img/c_dino.webp" alt="Dino — Pillow Brawl hero"><img src="img/c_dede.webp" alt="Dede — Pillow Brawl hero"><img src="img/c_astro.webp" alt="Astro — Pillow Brawl hero"><img src="img/c_pamuk.webp" alt="Pamuk — Pillow Brawl hero"><img src="img/c_ninja.webp" alt="Ninja — Pillow Brawl hero"><img src="img/c_uyurgezer.webp" alt="Uyurgezer — Pillow Brawl hero">
+  </div>
+  <div class="bed"></div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section>
+  <div class="wrap">
+    <h2 class="shout" data-t="h_feat">Grab a pillow. <em>Start swinging.</em></h2>
+    <p class="lead" data-t="p_feat">Quick matches, simple controls, total chaos. Knock everyone off the bed and be the last one standing.</p>
+    <div class="nums">
+      <div class="num"><div class="n">10</div><h3 data-t="f1">Heroes</h3><p data-t="f1p">Each with a unique power — from Flying Slipper to Earthquake Snore.</p></div>
+      <div class="num"><div class="n">4</div><h3 data-t="f2">Game modes</h3><p data-t="f2p">Last Standing, Feather Hunt, King of the Bed and Giant Pillow.</p></div>
+      <div class="num"><div class="n">12</div><h3 data-t="f3">Arenas</h3><p data-t="f3p">Kids' room, kitchen, pillow fort, a spaceship — and more worlds on the way.</p></div>
+      <div class="num"><div class="n">5</div><h3 data-t="f4">Players online</h3><p data-t="f4p">Jump into a random match or open a room for your friends.</p></div>
+      <div class="num"><div class="n">9</div><h3 data-t="f5">Pillows to collect</h3><p data-t="f5p">Watermelon, ice, flame, rainbow, gold… each with its own hit effect.</p></div>
+      <div class="num"><div class="n">150</div><h3 data-t="f6">Levels</h3><p data-t="f6p">Play solo through 10 worlds and beat the boss at the end of each.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="heroes">
+  <div class="wrap">
+    <h2 class="shout" data-t="h_heroes">Meet the <em>heroes</em></h2>
+    <p class="lead" data-t="p_heroes">Ten sleepyheads, ten special powers. Pick your favourite.</p>
+    <div class="heroes" id="heroes-grid"></div>
+  </div>
+</section>
+
+<section id="costumes">
+  <div class="wrap">
+    <h2 class="shout" data-t="h_cos">20 glowing <em>costumes</em></h2>
+    <p class="lead" data-t="p_cos">Every hero has costumes that glow in their own colour and leave a sparkle trail as you run.</p>
+    <div class="cos" id="cos-grid"></div>
+  </div>
+</section>
+
+<section class="mom">
+  <div class="wrap">
+    <div>
+      <h2 class="shout"><span data-t="h_mom1">Uh-oh.</span> <em data-t="h_mom2">Mom's coming!</em></h2>
+      <p class="lead" data-t="p_mom">In the middle of the fight the door creaks. Everyone has seconds to dive into bed and fake sleep.</p>
+      <ol>
+        <li data-t="m1">Hear the warning — drop everything.</li>
+        <li data-t="m2">Jump into bed before the light turns on.</li>
+        <li data-t="m3">Caught standing? You're out of the round.</li>
+      </ol>
+    </div>
+    <img class="shot" data-s="s2" src="img/s2.jpg" alt="Mom's coming — jump in bed!">
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="shout" data-t="h_gal">Straight from <em>the game</em></h2>
+    <video class="vid" controls muted loop playsinline preload="none" poster="img/poster2.jpg"><source src="video/pillow-brawl-gameplay-2.mp4" type="video/mp4"></video>
+    <div class="grid">
+      <img data-s="s0" src="img/s0.jpg" alt="Pillow Brawl gameplay — bedroom arena" loading="lazy"><img data-s="s1" src="img/s1.jpg" alt="Pillow Brawl gameplay — kitchen arena" loading="lazy"><img data-s="s3" src="img/s3.jpg" alt="Pillow Brawl gameplay — pillow fort arena" loading="lazy">
+      <img data-s="s4" src="img/s4.jpg" alt="Pillow Brawl gameplay — living room match" loading="lazy"><img data-s="s5" src="img/s5.jpg" alt="Pillow Brawl gameplay — spaceship boss fight" loading="lazy"><img data-s="s2" src="img/s2.jpg" alt="Pillow Brawl gameplay — Mom's coming" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="follow">
+  <div class="wrap">
+    <h2 class="shout" data-t="h_fol">Be there on <em>day one</em></h2>
+    <p class="lead" data-t="p_fol">Launch news, new heroes and gift codes land on Instagram first.</p>
+    <a class="big" href="https://www.instagram.com/pillowbrawlgame" target="_blank" rel="noopener" data-t="b_fol">Follow @pillowbrawlgame</a>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>© 2026 Pillow Brawl</span><span class="sp"></span>
+  <a href="en/2-player-games-online/">2 Player Games Online</a>
+  <a href="en/multiplayer-games-to-play-with-friends-on-phone/">Multiplayer Games With Friends</a>
+  <a href="en/pillow-fight-game/">Pillow Fight Game</a>
+  <a href="en/best-mobile-games-2027/">Best Mobile Games 2027</a>
+  <a href="privacy.html" data-t="privacy">Privacy Policy</a>
+  <a href="terms.html" data-t="terms">Terms of Use</a>
+  <a href="mailto:benburkiniz@gmail.com" data-t="contact">Contact</a>
+</div></footer>
+
+<script>
+const T={
+en:{h_cos:"20 glowing <em>costumes</em>",p_cos:"Every hero has costumes that glow in their own colour and leave a sparkle trail as you run. Some are only around for a limited time.",h_heroes:"Meet the <em>heroes</em>",p_heroes:"Ten sleepyheads, ten special powers. Pick your favourite.",pw:"Power",name:"PILLOW BRAWL",t1:"PILLOW",t2:"BRAWL",tag:"Lights out. Pillows up. The wildest online pillow fight on your phone.",soon:"Coming soon",dl:"Download now",
+ tick:["Epic pillow fights","Mom's coming!","Fake sleep or get caught","Play online with friends","Boss fights"],
+ h_feat:"Grab a pillow. <em>Start swinging.</em>",p_feat:"Quick matches, simple controls, total chaos. Knock everyone off the bed and be the last one standing.",
+ f1:"Heroes",f1p:"Each with a unique power — from Flying Slipper to Earthquake Snore.",f2:"Game modes",f2p:"Last Standing, Feather Hunt, King of the Bed and Giant Pillow.",
+ f3:"Arenas",f3p:"Kids' room, kitchen, pillow fort, a spaceship — and more worlds on the way.",f4:"Players online",f4p:"Jump into a random match or open a room for your friends.",
+ f5:"Pillows to collect",f5p:"Watermelon, ice, flame, rainbow, gold… each with its own hit effect.",f6:"Levels",f6p:"Play solo through 10 worlds and beat the boss at the end of each.",
+ h_mom1:"Uh-oh.",h_mom2:"Mom's coming!",p_mom:"In the middle of the fight the door creaks. Everyone has seconds to dive into bed and fake sleep.",
+ m1:"Hear the warning — drop everything.",m2:"Jump into bed before the light turns on.",m3:"Caught standing? You're out of the round.",
+ h_gal:"Straight from <em>the game</em>",h_fol:"Be there on <em>day one</em>",p_fol:"Launch news, new heroes and gift codes land on Instagram first.",b_fol:"Follow @pillowbrawlgame",
+ privacy:"Privacy Policy",terms:"Terms of Use",contact:"Contact",title:"Pillow Brawl — Online Pillow Fight Game"},
+tr:{h_cos:"20 parlayan <em>kostüm</em>",p_cos:"Her karakterin kendi renginde parlayan, koşarken arkasında ışıltı bırakan kostümleri var. Bazıları sadece sınırlı bir süre için.",h_heroes:"Karakterlerle <em>tanış</em>",p_heroes:"On uykucu, on özel güç. Favorini seç.",pw:"Güç",name:"YASTIK SAVAŞI",t1:"YASTIK",t2:"SAVAŞI",tag:"Işıklar söndü, yastıklar havada. Telefonundaki en çılgın online yastık savaşı.",soon:"Çok yakında",dl:"Hemen indir",
+ tick:["Efsane yastık savaşları","Annem geliyor!","Uyu numarası yap, yakalanma","Arkadaşlarınla online oyna","Patron savaşları"],
+ h_feat:"Kap yastığını. <em>Savur gitsin.</em>",p_feat:"Kısa maçlar, basit kontroller, tam bir kargaşa. Herkesi yataktan düşür, ayakta kalan son kişi ol.",
+ f1:"Karakter",f1p:"Her birinin kendine özel gücü var: Uçan Terlik'ten Deprem Horlaması'na.",f2:"Oyun modu",f2p:"Son Ayakta Kalan, Tüy Toplama, Yatağın Kralı ve Dev Yastık.",
+ f3:"Arena",f3p:"Çocuk odası, mutfak, yastık kalesi, uzay gemisi… Yeni dünyalar da yolda.",f4:"Kişilik online maç",f4p:"Rastgele bir maça gir ya da arkadaşlarına oda kur.",
+ f5:"Toplanacak yastık",f5p:"Karpuz, buz, ateş, gökkuşağı, altın… Her birinin vuruş efekti farklı.",f6:"Bölüm",f6p:"10 dünyayı tek başına geç, her dünyanın sonunda patronu devir.",
+ h_mom1:"Eyvah.",h_mom2:"Annem geliyor!",p_mom:"Savaşın tam ortasında kapı gıcırdar. Herkesin yatağa atlayıp uyu numarası yapmak için birkaç saniyesi var.",
+ m1:"Uyarıyı duy, her şeyi bırak.",m2:"Işık yanmadan yatağa atla.",m3:"Ayakta yakalanırsan o turdan elenirsin.",
+ h_gal:"Doğrudan <em>oyundan</em>",h_fol:"İlk gün <em>orada ol</em>",p_fol:"Çıkış tarihi, yeni karakterler ve hediye kodları önce Instagram'da.",b_fol:"@pillowbrawlgame'i takip et",
+ privacy:"Gizlilik Politikası",terms:"Kullanım Şartları",contact:"İletişim",title:"Yastık Savaşı — Online Yastık Savaşı Oyunu"},
+de:{h_cos:"20 leuchtende <em>Kostüme</em>",p_cos:"Jeder Held hat Kostüme, die in ihrer eigenen Farbe leuchten und beim Laufen eine Glitzerspur hinterlassen. Manche gibt es nur für kurze Zeit.",h_heroes:"Lerne die <em>Helden</em> kennen",p_heroes:"Zehn Schlafmützen, zehn Spezialkräfte. Wähl deinen Liebling.",pw:"Kraft",name:"PILLOW BRAWL",t1:"PILLOW",t2:"BRAWL",tag:"Licht aus, Kissen hoch. Die wildeste Online-Kissenschlacht auf deinem Handy.",soon:"Demnächst",dl:"Jetzt laden",
+ tick:["Epische Kissenschlachten","Mama kommt!","Stell dich schlafend","Online mit Freunden","Bosskämpfe"],
+ h_feat:"Schnapp dir ein Kissen. <em>Hau drauf.</em>",p_feat:"Kurze Matches, einfache Steuerung, totales Chaos. Wirf alle vom Bett und bleib als Letzter stehen.",
+ f1:"Helden",f1p:"Jeder mit eigener Kraft — vom Fliegenden Pantoffel bis zum Erdbeben-Schnarchen.",f2:"Spielmodi",f2p:"Letzter Stehender, Federjagd, König des Betts und Riesenkissen.",
+ f3:"Arenen",f3p:"Kinderzimmer, Küche, Kissenburg, Raumschiff — weitere Welten folgen.",f4:"Spieler online",f4p:"Spring in ein Zufallsmatch oder eröffne einen Raum für Freunde.",
+ f5:"Kissen zum Sammeln",f5p:"Melone, Eis, Flamme, Regenbogen, Gold … jedes mit eigenem Treffereffekt.",f6:"Level",f6p:"Spiele dich solo durch 10 Welten und besiege am Ende den Boss.",
+ h_mom1:"Oh-oh.",h_mom2:"Mama kommt!",p_mom:"Mitten im Kampf knarrt die Tür. Alle haben Sekunden, um ins Bett zu springen und sich schlafend zu stellen.",
+ m1:"Hör die Warnung — lass alles fallen.",m2:"Spring ins Bett, bevor das Licht angeht.",m3:"Stehend erwischt? Du bist raus.",
+ h_gal:"Direkt aus <em>dem Spiel</em>",h_fol:"Sei am <em>ersten Tag</em> dabei",p_fol:"Start-News, neue Helden und Geschenkcodes gibt es zuerst auf Instagram.",b_fol:"@pillowbrawlgame folgen",
+ privacy:"Datenschutz",terms:"Nutzungsbedingungen",contact:"Kontakt",title:"Pillow Brawl — Online-Kissenschlacht"},
+es:{h_cos:"20 trajes <em>brillantes</em>",p_cos:"Cada héroe tiene trajes que brillan con su propio color y dejan una estela de destellos al correr. Algunos solo están por tiempo limitado.",h_heroes:"Conoce a los <em>héroes</em>",p_heroes:"Diez dormilones, diez poderes especiales. Elige a tu favorito.",pw:"Poder",name:"PILLOW BRAWL",t1:"PILLOW",t2:"BRAWL",tag:"Luces fuera, almohadas arriba. La guerra de almohadas online más loca en tu móvil.",soon:"Muy pronto",dl:"Descárgalo ya",
+ tick:["Guerras de almohadas épicas","¡Viene mamá!","Hazte el dormido","Juega online con amigos","Jefes finales"],
+ h_feat:"Agarra una almohada. <em>¡A repartir!</em>",p_feat:"Partidas rápidas, controles simples, caos total. Tira a todos de la cama y sé el último en pie.",
+ f1:"Héroes",f1p:"Cada uno con un poder único: de la Zapatilla Voladora al Ronquido Terremoto.",f2:"Modos de juego",f2p:"Último en Pie, Caza de Plumas, Rey de la Cama y Almohada Gigante.",
+ f3:"Arenas",f3p:"Cuarto infantil, cocina, fuerte de almohadas, nave espacial… y más mundos en camino.",f4:"Jugadores online",f4p:"Entra en una partida al azar o abre una sala para tus amigos.",
+ f5:"Almohadas para coleccionar",f5p:"Sandía, hielo, fuego, arcoíris, oro… cada una con su efecto.",f6:"Niveles",f6p:"Juega en solitario por 10 mundos y vence al jefe de cada uno.",
+ h_mom1:"Oh, oh.",h_mom2:"¡Viene mamá!",p_mom:"En plena pelea cruje la puerta. Todos tienen segundos para meterse en la cama y hacerse los dormidos.",
+ m1:"Oye el aviso: suéltalo todo.",m2:"Salta a la cama antes de que se encienda la luz.",m3:"¿Te pillan de pie? Fuera de la ronda.",
+ h_gal:"Directo <em>del juego</em>",h_fol:"Llega el <em>primer día</em>",p_fol:"Noticias del lanzamiento, nuevos héroes y códigos de regalo, primero en Instagram.",b_fol:"Sigue a @pillowbrawlgame",
+ privacy:"Política de privacidad",terms:"Términos de uso",contact:"Contacto",title:"Pillow Brawl — Guerra de almohadas online"},
+fr:{h_cos:"20 costumes <em>lumineux</em>",p_cos:"Chaque héros a des costumes qui brillent de leur propre couleur et laissent une traînée scintillante. Certains ne sont là que pour un temps limité.",h_heroes:"Découvre les <em>héros</em>",p_heroes:"Dix dormeurs, dix pouvoirs spéciaux. Choisis ton préféré.",pw:"Pouvoir",name:"PILLOW BRAWL",t1:"PILLOW",t2:"BRAWL",tag:"Lumières éteintes, oreillers en l'air. La bataille d'oreillers en ligne la plus folle sur ton téléphone.",soon:"Bientôt",dl:"Télécharger",
+ tick:["Batailles d'oreillers épiques","Maman arrive !","Fais semblant de dormir","Joue en ligne avec tes amis","Combats de boss"],
+ h_feat:"Attrape un oreiller. <em>Et cogne !</em>",p_feat:"Parties rapides, commandes simples, chaos total. Fais tomber tout le monde du lit et reste le dernier debout.",
+ f1:"Héros",f1p:"Chacun a son pouvoir : de la Pantoufle Volante au Ronflement Sismique.",f2:"Modes de jeu",f2p:"Dernier Debout, Chasse aux Plumes, Roi du Lit et Oreiller Géant.",
+ f3:"Arènes",f3p:"Chambre d'enfant, cuisine, fort d'oreillers, vaisseau spatial… et d'autres mondes à venir.",f4:"Joueurs en ligne",f4p:"Rejoins une partie au hasard ou ouvre un salon pour tes amis.",
+ f5:"Oreillers à collectionner",f5p:"Pastèque, glace, flamme, arc-en-ciel, or… chacun avec son effet.",f6:"Niveaux",f6p:"Traverse 10 mondes en solo et bats le boss à la fin de chacun.",
+ h_mom1:"Oh oh.",h_mom2:"Maman arrive !",p_mom:"En plein combat, la porte grince. Tout le monde a quelques secondes pour plonger au lit et faire semblant de dormir.",
+ m1:"Écoute l'alerte : lâche tout.",m2:"Saute au lit avant que la lumière s'allume.",m3:"Pris debout ? Tu es éliminé de la manche.",
+ h_gal:"Tout droit <em>du jeu</em>",h_fol:"Sois là dès le <em>premier jour</em>",p_fol:"Infos de sortie, nouveaux héros et codes cadeaux arrivent d'abord sur Instagram.",b_fol:"Suivre @pillowbrawlgame",
+ privacy:"Confidentialité",terms:"Conditions d'utilisation",contact:"Contact",title:"Pillow Brawl — Bataille d'oreillers en ligne"},
+pt:{h_cos:"20 fantasias <em>brilhantes</em>",p_cos:"Cada herói tem fantasias que brilham na própria cor e deixam um rastro cintilante ao correr. Algumas ficam só por tempo limitado.",h_heroes:"Conheça os <em>heróis</em>",p_heroes:"Dez dorminhocos, dez poderes especiais. Escolha o seu favorito.",pw:"Poder",name:"PILLOW BRAWL",t1:"PILLOW",t2:"BRAWL",tag:"Luzes apagadas, almofadas no ar. A guerra de travesseiros online mais louca no seu celular.",soon:"Em breve",dl:"Baixe agora",
+ tick:["Guerras de travesseiros épicas","A mamãe vem aí!","Finja que está dormindo","Jogue online com amigos","Lutas contra chefes"],
+ h_feat:"Pegue um travesseiro. <em>E manda ver!</em>",p_feat:"Partidas rápidas, controles simples, caos total. Derrube todos da cama e seja o último de pé.",
+ f1:"Heróis",f1p:"Cada um com um poder único: do Chinelo Voador ao Ronco Terremoto.",f2:"Modos de jogo",f2p:"Último de Pé, Caça às Penas, Rei da Cama e Travesseiro Gigante.",
+ f3:"Arenas",f3p:"Quarto das crianças, cozinha, forte de travesseiros, nave espacial… e mais mundos a caminho.",f4:"Jogadores online",f4p:"Entre numa partida aleatória ou abra uma sala para os amigos.",
+ f5:"Travesseiros para colecionar",f5p:"Melancia, gelo, fogo, arco-íris, ouro… cada um com seu efeito.",f6:"Fases",f6p:"Jogue sozinho por 10 mundos e vença o chefe no fim de cada um.",
+ h_mom1:"Ih…",h_mom2:"A mamãe vem aí!",p_mom:"No meio da briga a porta range. Todo mundo tem segundos para pular na cama e fingir que dorme.",
+ m1:"Ouça o aviso: largue tudo.",m2:"Pule na cama antes de a luz acender.",m3:"Pego de pé? Está fora da rodada.",
+ h_gal:"Direto <em>do jogo</em>",h_fol:"Esteja lá no <em>primeiro dia</em>",p_fol:"Novidades do lançamento, novos heróis e códigos de presente chegam primeiro no Instagram.",b_fol:"Seguir @pillowbrawlgame",
+ privacy:"Política de Privacidade",terms:"Termos de Uso",contact:"Contato",title:"Pillow Brawl — Guerra de travesseiros online"},
+it:{h_cos:"20 costumi <em>luminosi</em>",p_cos:"Ogni eroe ha costumi che brillano del proprio colore e lasciano una scia scintillante. Alcuni sono disponibili solo per un tempo limitato.",h_heroes:"Scopri gli <em>eroi</em>",p_heroes:"Dieci dormiglioni, dieci poteri speciali. Scegli il tuo preferito.",pw:"Potere",name:"PILLOW BRAWL",t1:"PILLOW",t2:"BRAWL",tag:"Luci spente, cuscini in aria. La battaglia di cuscini online più folle sul tuo telefono.",soon:"In arrivo",dl:"Scarica ora",
+ tick:["Battaglie di cuscini epiche","Arriva la mamma!","Fai finta di dormire","Gioca online con gli amici","Scontri con i boss"],
+ h_feat:"Prendi un cuscino. <em>E mena!</em>",p_feat:"Partite veloci, comandi semplici, caos totale. Butta tutti giù dal letto e resta l'ultimo in piedi.",
+ f1:"Eroi",f1p:"Ognuno con un potere unico: dalla Ciabatta Volante al Russare Terremoto.",f2:"Modalità",f2p:"Ultimo in Piedi, Caccia alle Piume, Re del Letto e Cuscino Gigante.",
+ f3:"Arene",f3p:"Cameretta, cucina, fortino di cuscini, astronave… e altri mondi in arrivo.",f4:"Giocatori online",f4p:"Entra in una partita casuale o apri una stanza per gli amici.",
+ f5:"Cuscini da collezionare",f5p:"Anguria, ghiaccio, fiamma, arcobaleno, oro… ognuno con il suo effetto.",f6:"Livelli",f6p:"Gioca da solo in 10 mondi e batti il boss alla fine di ognuno.",
+ h_mom1:"Oh-oh.",h_mom2:"Arriva la mamma!",p_mom:"Nel bel mezzo della lotta la porta cigola. Tutti hanno pochi secondi per tuffarsi a letto e fingere di dormire.",
+ m1:"Senti l'avviso: molla tutto.",m2:"Salta a letto prima che si accenda la luce.",m3:"Beccato in piedi? Sei fuori dal round.",
+ h_gal:"Direttamente <em>dal gioco</em>",h_fol:"Sii lì dal <em>primo giorno</em>",p_fol:"Novità sul lancio, nuovi eroi e codici regalo arrivano prima su Instagram.",b_fol:"Segui @pillowbrawlgame",
+ privacy:"Informativa sulla privacy",terms:"Termini d'uso",contact:"Contatti",title:"Pillow Brawl — Battaglia di cuscini online"},
+id:{h_cos:"20 kostum <em>berkilau</em>",p_cos:"Setiap karakter punya kostum yang bersinar dengan warnanya sendiri dan meninggalkan jejak kilau saat berlari. Beberapa hanya tersedia sementara.",h_heroes:"Kenali para <em>hero</em>",p_heroes:"Sepuluh tukang tidur, sepuluh kekuatan spesial. Pilih favoritmu.",pw:"Kekuatan",name:"PILLOW BRAWL",t1:"PILLOW",t2:"BRAWL",tag:"Lampu mati, bantal terangkat. Perang bantal online paling seru di ponselmu.",soon:"Segera hadir",dl:"Unduh sekarang",
+ tick:["Perang bantal epik","Ibu datang!","Pura-pura tidur","Main online bareng teman","Lawan bos"],
+ h_feat:"Ambil bantal. <em>Ayunkan!</em>",p_feat:"Pertandingan singkat, kontrol mudah, kekacauan total. Jatuhkan semua dari kasur dan jadilah yang terakhir berdiri.",
+ f1:"Karakter",f1p:"Masing-masing punya kekuatan unik — dari Sandal Terbang sampai Dengkuran Gempa.",f2:"Mode permainan",f2p:"Terakhir Berdiri, Berburu Bulu, Raja Kasur, dan Bantal Raksasa.",
+ f3:"Arena",f3p:"Kamar anak, dapur, benteng bantal, pesawat luar angkasa… dan dunia baru menyusul.",f4:"Pemain online",f4p:"Masuk ke pertandingan acak atau buka ruang untuk teman.",
+ f5:"Bantal untuk dikoleksi",f5p:"Semangka, es, api, pelangi, emas… masing-masing dengan efeknya sendiri.",f6:"Level",f6p:"Main sendiri melewati 10 dunia dan kalahkan bos di akhir tiap dunia.",
+ h_mom1:"Waduh.",h_mom2:"Ibu datang!",p_mom:"Di tengah pertarungan, pintu berderit. Semua punya beberapa detik untuk lompat ke kasur dan pura-pura tidur.",
+ m1:"Dengar peringatannya — tinggalkan semuanya.",m2:"Lompat ke kasur sebelum lampu menyala.",m3:"Ketahuan berdiri? Kamu gugur di ronde itu.",
+ h_gal:"Langsung <em>dari game</em>",h_fol:"Hadir sejak <em>hari pertama</em>",p_fol:"Kabar rilis, karakter baru, dan kode hadiah muncul lebih dulu di Instagram.",b_fol:"Ikuti @pillowbrawlgame",
+ privacy:"Kebijakan Privasi",terms:"Ketentuan Penggunaan",contact:"Kontak",title:"Pillow Brawl — Game perang bantal online"},
+ja:{h_cos:"光る<em>コスチューム</em>20着",p_cos:"どのヒーローにも、自分の色に光り、走るとキラキラの軌跡を残すコスチュームがあります。期間限定のものも！",h_heroes:"<em>ヒーロー</em>紹介",p_heroes:"10人のねぼすけ、10の特別なパワー。お気に入りを選ぼう。",pw:"パワー",name:"PILLOW BRAWL",t1:"PILLOW",t2:"BRAWL",tag:"電気を消して、まくらを構えろ。スマホで遊べる最高にハチャメチャなオンライン枕投げ！",soon:"近日公開",dl:"今すぐダウンロード",tick:["白熱の枕投げバトル", "ママが来た！", "寝たふりしないと見つかる", "友達とオンライン対戦", "ボスバトル"],h_feat:"まくらを持って、<em>振りまくれ！</em>",p_feat:"短い試合、かんたん操作、大混乱。全員をベッドから落として、最後まで立っていよう。",f1:"ヒーロー",f1p:"それぞれ特別なパワーを持つ：空飛ぶスリッパから地震いびきまで。",f2:"ゲームモード",f2p:"最後まで立ってろ、羽あつめ、ベッドの王様、巨大まくら。",f3:"アリーナ",f3p:"子ども部屋、キッチン、まくらの砦、宇宙ステーション…新しいワールドも続々。",f4:"オンライン対戦",f4p:"ランダムマッチに参加するか、友達のためにルームを作ろう。",f5:"集めるまくら",f5p:"スイカ、氷、炎、虹、ゴールド…それぞれ違うヒットエフェクト。",f6:"ステージ",f6p:"10のワールドをソロで進み、各ワールドの最後でボスを倒そう。",h_mom1:"あっ…",h_mom2:"ママが来た！",p_mom:"バトルの真っ最中にドアがギィッ…。数秒以内にベッドに飛び込んで寝たふりしないと！",m1:"警告が聞こえたら、全部やめて。",m2:"電気がつく前にベッドへ飛び込め。",m3:"立っているのが見つかったら、そのラウンドは脱落。",h_gal:"<em>ゲーム画面</em>",h_fol:"<em>最新情報</em>をチェック",p_fol:"新ヒーロー、アップデート情報、ギフトコードはInstagramで最初に公開！",b_fol:"@pillowbrawlgame をフォロー",privacy:"プライバシーポリシー",terms:"利用規約",contact:"お問い合わせ",title:"Pillow Brawl — オンライン枕投げゲーム"}};
+const HEROES=[{"f": "gececi", "n": "Gececi", "c": "#6b4bd8", "t": ["Still gaming at 3 AM", "Gece 3'te hâlâ oyunda", "Um 3 Uhr noch am Zocken", "Jugando a las 3 AM", "Encore en jeu à 3h", "Jogando às 3 da manhã", "Ancora in gioco alle 3", "Masih main jam 3 pagi", "深夜3時でもゲーム中"], "p": ["Night Dash", "Gece Atılışı", "Nachtsprint", "Embestida nocturna", "Ruée nocturne", "Investida noturna", "Scatto notturno", "Lesat Malam", "ナイトダッシュ"], "nj": "夜ふかし"}, {"f": "kabus", "n": "Kâbus", "c": "#ff3d7f", "t": ["Dark queen of dreams", "Rüyaların karanlık kraliçesi", "Dunkle Traumkönigin", "Reina oscura de los sueños", "Reine sombre des rêves", "Rainha sombria dos sonhos", "Regina oscura dei sogni", "Ratu mimpi gelap", "夢の闇の女王"], "p": ["Nightmare Wave", "Kâbus Dalgası", "Albtraumwelle", "Ola de pesadilla", "Vague cauchemar", "Onda de pesadelo", "Onda d'incubo", "Gelombang Mimpi Buruk", "悪夢の波"], "nj": "ナイトメア"}, {"f": "uyurgezer", "n": "Uyurgezer", "c": "#3fa9f5", "t": ["Hits even while asleep", "Uyurken bile vuruyor", "Haut sogar im Schlaf", "Golpea hasta dormido", "Frappe même en dormant", "Bate até dormindo", "Colpisce anche nel sonno", "Memukul sambil tidur", "寝ながらでも叩く"], "p": ["Ghost Sleep", "Hayalet Uyku", "Geisterschlaf", "Sueño fantasma", "Sommeil fantôme", "Sono fantasma", "Sonno fantasma", "Tidur Hantu", "おばけ睡眠"], "nj": "夢遊病"}, {"f": "pamuk", "n": "Pamuk", "c": "#ff8fc8", "t": ["Giant in bunny pajamas", "Tavşan pijamalı dev", "Riese im Hasenpyjama", "Gigante en pijama de conejo", "Géant en pyjama lapin", "Gigante de pijama de coelho", "Gigante in pigiama da coniglio", "Raksasa piyama kelinci", "うさぎパジャマの巨人"], "p": ["Bear Hug Slam", "Dev Kucak", "Bärenumarmung", "Abrazo de oso", "Câlin d'ours", "Abraço de urso", "Abbraccio d'orso", "Pelukan Beruang", "クマさんスラム"], "nj": "ふわふわ"}, {"f": "bigudi", "n": "Bigudi Teyze", "c": "#b07cff", "t": ["Never misses with a slipper", "Terliği asla ıskalamaz", "Trifft immer mit dem Hausschuh", "Nunca falla con la chancla", "Ne rate jamais avec la pantoufle", "Nunca erra o chinelo", "Non sbaglia mai con la ciabatta", "Sandalnya tak pernah meleset", "スリッパは百発百中"], "p": ["Flying Slipper", "Uçan Terlik", "Fliegender Hausschuh", "Chancla voladora", "Pantoufle volante", "Chinelo voador", "Ciabatta volante", "Sandal Terbang", "空飛ぶスリッパ"], "nj": "カーラーおばさん"}, {"f": "dede", "n": "Dede", "c": "#d83a3a", "t": ["His snore shakes the earth", "Horlaması deprem yaratır", "Sein Schnarchen bebt", "Sus ronquidos tiemblan la tierra", "Son ronflement fait trembler", "O ronco faz tremer", "Il suo russare fa tremare", "Dengkurannya bikin gempa", "いびきで大地が揺れる"], "p": ["Earthquake Snore", "Deprem Horlaması", "Bebenschnarcher", "Ronquido sísmico", "Ronflement sismique", "Ronco sísmico", "Russata sismica", "Dengkur Gempa", "地震いびき"], "nj": "おじいちゃん"}, {"f": "dino", "n": "Dino", "c": "#4cc26a", "t": ["His tail sweeps everything", "Kuyruğu her şeyi süpürür", "Sein Schwanz fegt alles weg", "Su cola barre todo", "Sa queue balaie tout", "A cauda varre tudo", "La coda spazza via tutto", "Ekornya menyapu semua", "しっぽで何でもなぎ払う"], "p": ["Tail Tornado", "Kuyruk Fırtınası", "Schwanzwirbel", "Tornado de cola", "Tornade de queue", "Tornado de cauda", "Tornado di coda", "Topan Ekor", "しっぽ竜巻"], "nj": "ディノ"}, {"f": "ninja", "n": "Uyku Ninjası", "c": "#2b6cff", "t": ["Sleepless master of shadows", "Gölgelerin uykusuz efendisi", "Schlafloser Schattenmeister", "Maestro insomne de las sombras", "Maître insomniaque des ombres", "Mestre insone das sombras", "Maestro insonne delle ombre", "Master bayangan tanpa tidur", "眠らない影の達人"], "p": ["Shadow Step", "Gölge Adım", "Schattenschritt", "Paso sombra", "Pas de l'ombre", "Passo sombrio", "Passo d'ombra", "Langkah Bayangan", "シャドウステップ"], "nj": "眠り忍者"}, {"f": "astro", "n": "Astro", "c": "#ff9a3d", "t": ["Not a fan of gravity", "Yerçekimini sevmez", "Kein Fan der Schwerkraft", "No le gusta la gravedad", "Pas fan de gravité", "Não curte gravidade", "Non ama la gravità", "Tak suka gravitasi", "重力は苦手"], "p": ["Zero-G Slam", "Sıfır Yerçekimi", "Null-G-Stampfer", "Golpe gravedad cero", "Impact zéro-G", "Impacto gravidade zero", "Schianto gravità zero", "Hantaman Nol-G", "無重力スラム"], "nj": "アストロ"}, {"f": "robo", "n": "Robo", "c": "#3fd0e0", "t": ["Never runs out of battery", "Şarjı bitmeyen yastıkçı", "Akku immer voll", "Nunca se queda sin batería", "Batterie infinie", "Bateria infinita", "Batteria infinita", "Baterai tak pernah habis", "バッテリーは切れない"], "p": ["Pillow Shield", "Yastık Kalkanı", "Kissenschild", "Escudo almohada", "Bouclier oreiller", "Escudo travesseiro", "Scudo cuscino", "Perisai Bantal", "まくらシールド"], "nj": "ロボ"}];
+const LANGS=["en", "tr", "de", "es", "fr", "pt", "it", "id", "ja"];
+const COS=[{"f": "gececi_yilbasi", "ch": "gececi", "r": 4, "c": "#ff3b4a", "n": ["Holiday Night Owl", "Yılbaşı Gececi", "Festtags-Nachteule", "Búho Navideño", "Noctambule de Fête", "Coruja Festiva", "Gufo delle Feste", "Si Begadang Tahun Baru", "ホリデー夜ふかし"]}, {"f": "gececi_kahraman", "ch": "gececi", "r": 2, "c": "#3f74ff", "n": ["Super Night Owl", "Süper Gececi", "Super-Nachteule", "Súper Búho", "Super Noctambule", "Super Coruja", "Super Gufo", "Super Begadang", "スーパー夜ふかし"]}, {"f": "kabus_vampir", "ch": "kabus", "r": 3, "c": "#e0143c", "n": ["Vampire Queen", "Vampir Kraliçe", "Vampirkönigin", "Reina Vampira", "Reine Vampire", "Rainha Vampira", "Regina Vampira", "Ratu Vampir", "ヴァンパイア女王"]}, {"f": "kabus_balkabagi", "ch": "kabus", "r": 4, "c": "#ff8a1f", "n": ["Pumpkin Witch", "Balkabağı Cadısı", "Kürbishexe", "Bruja Calabaza", "Sorcière Citrouille", "Bruxa Abóbora", "Strega Zucca", "Penyihir Labu", "かぼちゃ魔女"]}, {"f": "uyurgezer_hayalet", "ch": "uyurgezer", "r": 2, "c": "#dff3ff", "n": ["Ghost Sleepwalker", "Hayalet Uyurgezer", "Geister-Schlafwandler", "Sonámbulo Fantasma", "Somnambule Fantôme", "Sonâmbulo Fantasma", "Sonnambulo Fantasma", "Hantu Tidur Berjalan", "おばけ夢遊病"]}, {"f": "uyurgezer_pilot", "ch": "uyurgezer", "r": 1, "c": "#d9a050", "n": ["Pilot Sleepwalker", "Pilot Uyurgezer", "Pilot-Schlafwandler", "Sonámbulo Piloto", "Somnambule Pilote", "Sonâmbulo Piloto", "Sonnambulo Pilota", "Pilot Tidur Berjalan", "パイロット夢遊病"]}, {"f": "pamuk_unicorn", "ch": "pamuk", "r": 3, "c": "#ff7de0", "n": ["Unicorn Cotton", "Unicorn Pamuk", "Einhorn-Watte", "Algodón Unicornio", "Coton Licorne", "Algodão Unicórnio", "Cotone Unicorno", "Kapas Unicorn", "ユニコーンふわふわ"]}, {"f": "pamuk_ayicik", "ch": "pamuk", "r": 1, "c": "#d9984f", "n": ["Teddy Cotton", "Ayıcık Pamuk", "Teddy-Watte", "Algodón Osito", "Coton Nounours", "Algodão Ursinho", "Cotone Orsetto", "Kapas Beruang", "クマさんふわふわ"]}, {"f": "bigudi_dugun", "ch": "bigudi", "r": 3, "c": "#b45cff", "n": ["Wedding Auntie", "Düğün Teyzesi", "Hochzeitstante", "Tía de Boda", "Tata Mariage", "Tia do Casamento", "Zia Sposa", "Bibi Pesta", "花嫁おばさん"]}, {"f": "bigudi_plaj", "ch": "bigudi", "r": 1, "c": "#ff6fa8", "n": ["Beach Auntie", "Plaj Teyzesi", "Strandtante", "Tía Playera", "Tata Plage", "Tia da Praia", "Zia da Spiaggia", "Bibi Pantai", "ビーチおばさん"]}, {"f": "dede_pasa", "ch": "dede", "r": 3, "c": "#ff2f3a", "n": ["Pasha Grandpa", "Paşa Dede", "Pascha-Opa", "Abuelo Pachá", "Papy Pacha", "Vovô Paxá", "Nonno Pascià", "Kakek Pasha", "パシャおじいちゃん"]}, {"f": "dede_noel", "ch": "dede", "r": 4, "c": "#ff2a2a", "n": ["Santa Grandpa", "Noel Dede", "Weihnachts-Opa", "Abuelo Noel", "Papy Noël", "Vovô Noel", "Nonno Natale", "Kakek Sinterklas", "サンタおじいちゃん"]}, {"f": "dino_ejder", "ch": "dino", "r": 3, "c": "#ff4a1a", "n": ["Dragon Dino", "Ejderha Dino", "Drachen-Dino", "Dino Dragón", "Dino Dragon", "Dino Dragão", "Dino Drago", "Dino Naga", "ドラゴンディノ"]}, {"f": "dino_kopekbaligi", "ch": "dino", "r": 2, "c": "#3fa8ff", "n": ["Shark Dino", "Köpekbalığı Dino", "Hai-Dino", "Dino Tiburón", "Dino Requin", "Dino Tubarão", "Dino Squalo", "Dino Hiu", "サメディノ"]}, {"f": "ninja_samuray", "ch": "ninja", "r": 3, "c": "#ffc21f", "n": ["Golden Samurai", "Altın Samuray", "Goldener Samurai", "Samurái Dorado", "Samouraï Doré", "Samurai Dourado", "Samurai Dorato", "Samurai Emas", "黄金のサムライ"]}, {"f": "ninja_panda", "ch": "ninja", "r": 1, "c": "#f4fff4", "n": ["Panda Ninja", "Panda Ninja", "Panda-Ninja", "Ninja Panda", "Ninja Panda", "Ninja Panda", "Ninja Panda", "Ninja Panda", "パンダ忍者"]}, {"f": "astro_galaksi", "ch": "astro", "r": 3, "c": "#a64bff", "n": ["Galaxy Astro", "Galaksi Astro", "Galaxie-Astro", "Astro Galaxia", "Astro Galaxie", "Astro Galáxia", "Astro Galassia", "Astro Galaksi", "ギャラクシーアストロ"]}, {"f": "astro_retro", "ch": "astro", "r": 1, "c": "#ff3b3b", "n": ["Retro Astro", "Retro Astro", "Retro-Astro", "Astro Retro", "Astro Rétro", "Astro Retrô", "Astro Retrò", "Astro Retro", "レトロアストロ"]}, {"f": "robo_altin", "ch": "robo", "r": 3, "c": "#ffd34a", "n": ["Golden Robo", "Altın Robo", "Goldener Robo", "Robo Dorado", "Robo Doré", "Robo Dourado", "Robo Dorato", "Robo Emas", "ゴールドロボ"]}, {"f": "robo_kardan", "ch": "robo", "r": 4, "c": "#8fe0ff", "n": ["Snow Robo", "Kardan Robo", "Schnee-Robo", "Robo de Nieve", "Robo des Neiges", "Robo de Neve", "Robo di Neve", "Robo Salju", "スノーロボ"]}];
+const RAR=[["Rare", "Nadir", "Selten", "Raro", "Rare", "Raro", "Raro", "Langka", "レア"], ["Epic", "Destansı", "Episch", "Épico", "Épique", "Épico", "Epico", "Epik", "エピック"], ["Legendary", "Efsane", "Legendär", "Legendario", "Légendaire", "Lendário", "Leggendario", "Legendaris", "レジェンド"], ["Seasonal", "Mevsimlik", "Saisonal", "De temporada", "Saisonnier", "Sazonal", "Stagionale", "Musiman", "シーズン"]];
+const RC=["#2f8cff","#9b4dff","#ffaa1f","#ff3b5c"];
+function drawCos(l){const i=Math.max(0,LANGS.indexOf(l));const g=document.getElementById("cos-grid");if(!g)return;const hn=f=>(HEROES.find(h=>h.f===f)||{n:f}).n;g.innerHTML=COS.map((c,k)=>`<div class="co" style="--c:${c.c};--rc:${RC[c.r-1]}"><span class="tag">${RAR[c.r-1][i]}</span><i class="spark" style="right:18%;top:22%;animation-delay:${(k%5)*.5}s"></i><i class="spark" style="left:16%;top:48%;animation-delay:${(k%3)*.7+.9}s"></i><div class="pic"><img src="img/k_${c.f}.webp" alt="${c.n[i]} — ${hn(c.ch)}" loading="lazy"></div><h3>${c.n[i]}</h3><p>${hn(c.ch)}</p></div>`).join("")}
+function drawHeroes(l){const i=Math.max(0,LANGS.indexOf(l));const g=document.getElementById("heroes-grid");if(!g)return;g.innerHTML=HEROES.map(h=>`<div class="hero" style="--c:${h.c}"><div class="pic"><img src="img/c_${h.f}.webp" alt="${h.n} — ${h.t[i]}" loading="lazy"></div><h3>${l==="ja"&&h.nj?h.nj:h.n}</h3><p>${h.t[i]}</p><span class="pw"><i>${T[l].pw}</i>${h.p[i]}</span></div>`).join("")}
+function setLang(l){
+  if(!T[l]) l="en"; const d=T[l];
+  document.documentElement.lang=l; document.title=d.title;
+  document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t; if(d[k]!=null) e.innerHTML=d[k]});
+  const row=d.tick.map(s=>s+"<i>★</i>").join(""); document.getElementById("tick").innerHTML=row+row+row+row;
+  drawHeroes(l); drawCos(l);
+  const tr=l==="tr"; document.querySelectorAll("img[data-s]").forEach(e=>{const u="img/"+(tr?"tr_":"")+e.dataset.s+".jpg"; if(e.getAttribute("src")!==u) e.src=u});
+  const v=document.querySelector(".vid"); if(v){const u="video/"+(tr?"yastik-savasi-oynanis-2":"pillow-brawl-gameplay-2")+".mp4"; const so=v.querySelector("source"); if(so.getAttribute("src")!==u){so.src=u; v.load()}}
+  const nm={en:"English",tr:"Türkçe",de:"Deutsch",es:"Español",fr:"Français",pt:"Português",it:"Italiano",id:"Indonesia",ja:"日本語"}; document.getElementById("lang-cur").textContent=nm[l]||l;
+  document.querySelectorAll("#lang-menu button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  document.querySelectorAll('a[href^="privacy.html"],a[href^="terms.html"]').forEach(a=>{a.href=a.getAttribute("href").split("#")[0]+"#"+l});
+  try{localStorage.setItem("pb_lang",l)}catch(e){}
+}
+let start=(location.hash||"").slice(1);
+if(!T[start]&&window.PB_FORCE) start=window.PB_FORCE;
+if(!T[start]){try{start=localStorage.getItem("pb_lang")}catch(e){}}
+if(!T[start]) start=(navigator.language||"en").slice(0,2).toLowerCase();
+setLang(start);
+(function(){const w=document.getElementById("lsw"),btn=document.getElementById("lang-btn");
+ btn.addEventListener("click",e=>{e.stopPropagation();const o=w.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
+ document.querySelectorAll("#lang-menu button").forEach(b=>b.addEventListener("click",()=>{const P={en:"/",tr:"/tr/",de:"/de/",es:"/es/",fr:"/fr/",pt:"/pt/",it:"/it/",id:"/id/",ja:"/ja/"};try{localStorage.setItem("pb_lang",b.dataset.l)}catch(e){}if(P[b.dataset.l]&&location.pathname!==P[b.dataset.l]){location.href=P[b.dataset.l];return}setLang(b.dataset.l);w.classList.remove("open");btn.setAttribute("aria-expanded","false")}));
+ document.addEventListener("click",()=>{w.classList.remove("open");btn.setAttribute("aria-expanded","false")});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")w.classList.remove("open")});})();
+</script>
+</body>
+</html>
