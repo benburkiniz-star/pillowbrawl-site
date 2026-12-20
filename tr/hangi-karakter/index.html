@@ -71,7 +71,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;max-wi
 .ans button:hover{border-color:var(--yel);transform:translateY(-2px)}
 .res{text-align:center;display:none}
 .res .card{background:radial-gradient(120% 90% at 50% 0%,#4b2aa8,#2b1461 60%,#1b0f47);border:4px solid var(--yel);border-radius:26px;padding:22px 20px 26px;box-shadow:0 0 30px #ffe36b44}
-.res img{width:min(260px,70%);height:auto;filter:drop-shadow(0 10px 18px #0008)}
+.res img{width:auto;max-width:70%;height:210px;object-fit:contain;filter:drop-shadow(0 10px 18px #0008)}
 .res small{display:block;color:var(--soft);font-size:14px}
 .res h2{font-family:"Archivo Black";font-weight:400;font-size:clamp(34px,7vw,50px);color:var(--yel);margin:4px 0 10px;text-transform:uppercase}
 .res p{font-size:17px;max-width:480px;margin:0 auto 12px}
@@ -172,7 +172,7 @@ function result(k,mine){
  $('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
  $('cp').onclick=()=>{(navigator.share?navigator.share({text:msg}):navigator.clipboard.writeText(msg)).then(()=>{$('cp').textContent='Hazır ✓'}).catch(()=>{});};
  if(mine)try{history.replaceState(null,'','?k='+k)}catch(e){}
- scrollTo(0,0);
+ $("res").scrollIntoView({block:"start"});
 }
 $('again').onclick=()=>{i=0;S={};$('res').style.display='none';$('qz').style.display='block';try{history.replaceState(null,'','./')}catch(e){};show();};
 const k=new URLSearchParams(location.search).get('k');
