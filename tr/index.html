@@ -161,6 +161,18 @@ h2 em{font-style:normal;color:var(--pink)}
 .big{display:inline-flex;align-items:center;gap:12px;margin-top:28px;font-family:"Archivo Black";font-weight:400;font-size:clamp(18px,2.6vw,26px);text-decoration:none;text-transform:uppercase;color:#2b1461;background:var(--yel);padding:18px 34px;border-radius:999px;box-shadow:0 8px 0 #c79a1a}
 .big:active{transform:translateY(5px);box-shadow:0 3px 0 #c79a1a}
 
+/* ---------- rehberler ---------- */
+.guides{padding:70px 0 80px}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media (max-width:900px){.gcards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.gcards{grid-template-columns:1fr}}
+.gcard{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:linear-gradient(160deg,#3a1f96,#2a1470);border:3px solid #ffffff1c;border-radius:22px;padding:18px 18px 20px;transition:transform .2s,border-color .2s}
+.gcard:hover{transform:translateY(-5px) rotate(-.6deg);border-color:var(--yel)}
+.gcard .ic{flex:none;width:52px;height:52px;border-radius:16px;background:#120a33;display:grid;place-items:center;font-size:28px}
+.gcard b{display:block;font-family:"Archivo Black";font-weight:400;font-size:17px;line-height:1.2;color:#fff;text-transform:uppercase}
+.gcard span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.45}
+.gmore{text-align:center;margin-top:30px}
+
 footer{background:#120a33;padding:34px 0 44px;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
 footer a{text-decoration:none;border-bottom:2px solid #ffffff33}
@@ -292,17 +304,30 @@ footer .sp{flex:1}
   </div>
 </section>
 
+<section class="guides">
+  <div class="wrap">
+    <h2 class="shout">Oyun <em>rehberleri</em></h2>
+    <p class="lead">Arkadaşınla ne oynayacağını bilmiyor musun? Senin için derledik.</p>
+    <div class="gcards">
+      <a class="gcard" href="tr/2-kisilik-online-oyunlar/"><span class="ic">👫</span><span><b>2 Kişilik Online Oyunlar</b><span>Arkadaşınla telefonda oda kurup oynayabileceğin oyunlar.</span></span></a>
+      <a class="gcard" href="tr/1v1-online-oyunlar/"><span class="ic">⚔️</span><span><b>1v1 Online Oyunlar</b><span>Bire bir düello: kısa maç, adil kurallar, tek dokunuşla rövanş.</span></span></a>
+      <a class="gcard" href="tr/arkadasla-oynanan-oyunlar/"><span class="ic">🎉</span><span><b>Arkadaşla Oynanan Oyunlar</b><span>Uzaktaki arkadaşlarınla aynı maçta buluşmanın yolları.</span></span></a>
+      <a class="gcard" href="tr/multiplayer-oyunlar/"><span class="ic">🌐</span><span><b>Multiplayer Oyunlar</b><span>Çok oyunculu mobil oyunlarda neye bakmalı?</span></span></a>
+      <a class="gcard" href="tr/pijama-partisi-oyunlari/"><span class="ic">🛏️</span><span><b>Pijama Partisi Oyunları</b><span>10 oyun fikri ve güvenli yastık savaşı kuralları.</span></span></a>
+      <a class="gcard" href="tr/brawl-stars-benzeri-oyunlar/"><span class="ic">⭐</span><span><b>Brawl Stars Benzeri Oyunlar</b><span>Hızlı maçlı, renkli karakterli 6 mobil oyun önerisi.</span></span></a>
+      <a class="gcard" href="tr/cocuklar-icin-guvenli-mobil-oyun-secimi/"><span class="ic">🛡️</span><span><b>Aileler İçin: Güvenli Oyun</b><span>Çocuğunuz için oyun seçerken bakmanız gereken 7 şey.</span></span></a>
+      <a class="gcard" href="tr/mobil-oyun-onerileri-2027/"><span class="ic">📱</span><span><b>Mobil Oyun Önerileri 2027</b><span>Arkadaşlarınla oynayabileceğin en iyi 7 oyun.</span></span></a>
+      <a class="gcard" href="tr/yastik-savasi-nasil-oynanir/"><span class="ic">🎮</span><span><b>Yastık Savaşı Nasıl Oynanır?</b><span>Kurallar, modlar ve kazanmak için ipuçları.</span></span></a>
+    </div>
+    <div class="gmore"><a class="big" href="tr/rehber/">Bütün rehberler →</a></div>
+  </div>
+</section>
+
 <footer><div class="wrap">
   <span>© 2026 Pillow Brawl</span><span class="sp"></span>
-  <a href="tr/2-kisilik-online-oyunlar/">2 Kişilik Online Oyunlar</a>
-  <a href="tr/arkadasla-oynanan-oyunlar/">Arkadaşla Oynanan Oyunlar</a>
-  <a href="tr/mobil-oyun-onerileri-2027/">Mobil Oyun Önerileri 2027</a>
-  <a href="tr/brawl-stars-benzeri-oyunlar/">Brawl Stars Benzeri Oyunlar</a>
-  <a href="tr/1v1-online-oyunlar/">1v1 Online Oyunlar</a>
+  <a href="tr/rehber/">Rehberler</a>
+  <a href="tr/yastik-savasi-nasil-oynanir/">Nasıl Oynanır?</a>
   <a href="tr/internetli-oyunlar/">İnternetli Oyunlar</a>
-  <a href="tr/multiplayer-oyunlar/">Multiplayer Oyunlar</a>
-  <a href="tr/yastik-savasi-nasil-oynanir/">Yastık Savaşı Nasıl Oynanır?</a>
-  <a href="tr/rehber/"><b>Bütün Rehberler →</b></a>
   <a href="privacy.html" data-t="privacy">Privacy Policy</a>
   <a href="terms.html" data-t="terms">Terms of Use</a>
   <a href="mailto:benburkiniz@gmail.com" data-t="contact">Contact</a>
