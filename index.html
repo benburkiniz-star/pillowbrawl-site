@@ -408,6 +408,9 @@ let start=(location.hash||"").slice(1);
 if(!T[start]&&window.PB_FORCE) start=window.PB_FORCE;
 if(!T[start]){try{start=localStorage.getItem("pb_lang")}catch(e){}}
 if(!T[start]) start=(navigator.language||"en").slice(0,2).toLowerCase();
+// Ana sayfaya Türkiye'den (ya da başka bir dilden) gelen ziyaretçi kendi dilinin sayfasına gider: rehber yazıları da o dilde olur
+(function(){const P={tr:"/tr/",de:"/de/",es:"/es/",fr:"/fr/",pt:"/pt/",it:"/it/",id:"/id/",ja:"/ja/"};
+ if(!window.PB_FORCE&&(location.pathname==="/"||location.pathname==="/index.html")&&P[start]&&!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace(P[start]);})();
 setLang(start);
 (function(){const w=document.getElementById("lsw"),btn=document.getElementById("lang-btn");
  btn.addEventListener("click",e=>{e.stopPropagation();const o=w.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
