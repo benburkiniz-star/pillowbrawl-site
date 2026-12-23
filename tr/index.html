@@ -56,7 +56,7 @@ h1,h2,.big{font-family:AB,PB,sans-serif;letter-spacing:-.01em;line-height:1.02}
 .hero .dino{position:absolute;right:-4vw;bottom:14svh;height:62svh;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
 .hero .txt{position:relative;z-index:2;padding:0 7vw 9svh;max-width:1200px}
-.hero h1{font-size:clamp(40px,min(11vw,10.5svh),110px)}
+.hero h1{font-size:clamp(34px,min(9.6vw,10.5svh),110px);overflow-wrap:anywhere}
 .hero h1 .l1{display:block;opacity:0;transform:translateY(30px);animation:up .9s .2s forwards}
 .hero h1 .l2{display:block;color:var(--yel);opacity:0;transform:translateY(30px);animation:up .9s .9s forwards;text-shadow:0 6px 0 #c2185b}
 @keyframes up{to{opacity:1;transform:none}}
@@ -103,7 +103,7 @@ h1,h2,.big{font-family:AB,PB,sans-serif;letter-spacing:-.01em;line-height:1.02}
 .alarm{position:absolute;left:0;right:0;top:7svh;text-align:center;z-index:10;opacity:0;padding:0 5vw}
 .alarm .big{font-size:clamp(30px,min(9.6vw,7.5svh),90px);color:#ff4b4b;text-shadow:0 6px 0 #5a0b18}
 .alarm p{margin-top:10px;font-size:clamp(15px,4vw,22px)}
-.momtxt{position:absolute;left:50%;transform:translateX(-50%);bottom:3svh;text-align:center;z-index:10;opacity:0;background:rgba(10,6,30,.8);border-radius:999px;padding:10px 22px;white-space:nowrap;font-size:clamp(16px,4.4vw,24px);padding:0 6vw}
+.momtxt{position:absolute;left:50%;transform:translateX(-50%);bottom:3svh;text-align:center;z-index:10;opacity:0;background:rgba(10,6,30,.8);border-radius:22px;padding:10px 22px;width:max-content;max-width:92vw;font-size:clamp(16px,4.4vw,24px);padding:0 6vw}
 .momtxt b{color:var(--yel)}
 
 /* WIN */
