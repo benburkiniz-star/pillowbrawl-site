@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pillow Brawl - Delete your data</title>
+<meta name="description" content="How to delete your Pillow Brawl (Yastık Savaşı) game data and request deletion of data held by our services.">
+<link rel="canonical" href="https://pillowbrawl.com/delete-data.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, formal, reassuring
+   IDEA: a well-set policy memo with the game's night-sky header
+   PICTURE: none beyond the title band
+   COLOUR and TYPE: deep night purple band, white page; Baloo 2 + Nunito
+   LAYOUT: one calm column, language row on top */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14102b);--ink:light-dark(#1d1838,#ece9ff);--soft:light-dark(#5a5478,#b6afdc);--line:light-dark(#e4e0f4,#2c2550);--band:#2a1f6b;--acc:#ffb51f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 24px}
+header .in,main{max-width:760px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,44px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:#d9d3ff}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.langs button{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#2a1f6b}
+.langs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{padding:28px max(5vw,16px) 56px}
+h2{font:700 21px/1.2 "Baloo 2",system-ui,sans-serif;margin:30px 0 6px}
+p,li{max-width:68ch}
+ul{padding-left:20px}
+a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.date{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:36px;padding-top:14px}
+.mail{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1 id="t">Delete your data</h1>
+<p id="sub">Pillow Brawl (Yastık Savaşı)</p>
+<div class="langs" id="langs"></div>
+</div></header>
+<main id="doc"></main>
+<script>
+{
+const MAIL='benburkiniz@gmail.com';
+const L={
+tr:{n:'Türkçe',t:'Verilerini sil',d:'Son güncelleme: 25 Aralık 2026',s:[['Cihazındaki veriler','İlerlemen, jetonların, karakterlerin, ayarların, takma adın ve arkadaş listen yalnızca telefonunda saklanır. Oyunu telefonundan sildiğinde bu bilgilerin hepsi hemen silinir.'],['Sunucudaki verilerin silinmesini iste','Hesap açmadan oynadığın için silinecek bir hesap yok. Dünya sıralamasındaki takma adının ve kupalarının, Unity\'deki anonim oyuncu kimliğinin ve anonim kullanım istatistiklerinin silinmesini istiyorsan <span class="mail">'+MAIL+'</span> adresine "Veri silme" konulu bir e-posta gönder. Oyundaki arkadaş kodunu (örneğin AD#12345) yazarsan seni bulmamız kolaylaşır.'],['Neler silinir, ne kadar sürer','Talebini aldıktan sonra en geç 30 gün içinde sıralama kaydın, anonim oyuncu kimliğin ve bu kimliğe bağlı istatistikler silinir. Google AdMob\'un reklam için kullandığı veriler Google\'ın kendi kurallarına tabidir; reklam kimliğini telefon ayarlarından sıfırlayabilir veya silebilirsin. Satın alma kayıtları yasal zorunluluk nedeniyle App Store veya Google Play\'de kalır.']]},
+en:{n:'English',t:'Delete your data',d:'Last updated: 25 December 2026',s:[['Data on your device','Your progress, coins, characters, settings, nickname and friend list are stored only on your phone. Deleting the game from your phone removes all of it immediately.'],['Request deletion of server data','You play without an account, so there is no account to delete. To have your leaderboard nickname and trophies, your anonymous Unity player ID and anonymous usage statistics deleted, email <span class="mail">'+MAIL+'</span> with the subject "Data deletion". Including your in-game friend code (for example NAME#12345) helps us find you.'],['What is deleted, and how long it takes','Within 30 days of your request we delete your leaderboard entry, your anonymous player ID and the statistics linked to it. Data Google AdMob uses for ads is governed by Google\'s own policies; you can reset or delete your advertising ID in your phone settings. Purchase records stay with the App Store or Google Play as required by law.']]},
+de:{n:'Deutsch',t:'Daten löschen',d:'Zuletzt aktualisiert: 25. Dezember 2026',s:[['Daten auf deinem Gerät','Fortschritt, Münzen, Figuren, Einstellungen, Spitzname und Freundesliste werden nur auf deinem Handy gespeichert. Wenn du das Spiel löschst, wird alles sofort entfernt.'],['Löschung von Serverdaten anfordern','Du spielst ohne Konto, daher gibt es kein Konto zu löschen. Um Spitzname und Trophäen in der Rangliste, deine anonyme Unity-Spieler-ID und anonyme Nutzungsstatistiken löschen zu lassen, schreib an <span class="mail">'+MAIL+'</span> mit dem Betreff „Datenlöschung“. Dein Freundescode (z. B. NAME#12345) hilft uns, dich zu finden.'],['Was gelöscht wird und wie lange es dauert','Innerhalb von 30 Tagen löschen wir deinen Ranglisteneintrag, deine anonyme Spieler-ID und die damit verknüpften Statistiken. Daten, die Google AdMob für Werbung nutzt, unterliegen den Richtlinien von Google; die Werbe-ID kannst du in den Handy-Einstellungen zurücksetzen oder löschen. Kaufbelege bleiben gesetzlich bedingt beim App Store oder Google Play.']]},
+es:{n:'Español',t:'Eliminar tus datos',d:'Última actualización: 25 de diciembre de 2026',s:[['Datos en tu dispositivo','Tu progreso, monedas, personajes, ajustes, apodo y lista de amigos se guardan solo en tu teléfono. Al borrar el juego se elimina todo de inmediato.'],['Solicitar la eliminación de datos del servidor','Juegas sin cuenta, así que no hay cuenta que borrar. Para eliminar tu apodo y trofeos de la clasificación, tu ID anónimo de jugador de Unity y las estadísticas anónimas de uso, escribe a <span class="mail">'+MAIL+'</span> con el asunto «Eliminación de datos». Incluir tu código de amigo (por ejemplo NOMBRE#12345) nos ayuda a encontrarte.'],['Qué se elimina y cuánto tarda','En un plazo de 30 días eliminamos tu entrada en la clasificación, tu ID anónimo y las estadísticas vinculadas. Los datos que Google AdMob usa para anuncios se rigen por las políticas de Google; puedes restablecer o eliminar tu ID de publicidad en los ajustes del teléfono. Los registros de compra permanecen en App Store o Google Play por obligación legal.']]},
+fr:{n:'Français',t:'Supprimer tes données',d:'Dernière mise à jour : 25 décembre 2026',s:[['Données sur ton appareil','Ta progression, tes pièces, personnages, réglages, pseudo et liste d\'amis sont enregistrés uniquement sur ton téléphone. Supprimer le jeu efface tout immédiatement.'],['Demander la suppression des données serveur','Tu joues sans compte, il n\'y a donc pas de compte à supprimer. Pour faire supprimer ton pseudo et tes trophées du classement, ton identifiant de joueur Unity anonyme et les statistiques d\'utilisation anonymes, écris à <span class="mail">'+MAIL+'</span> avec l\'objet « Suppression des données ». Indiquer ton code ami (par exemple NOM#12345) nous aide à te retrouver.'],['Ce qui est supprimé et en combien de temps','Sous 30 jours, nous supprimons ton entrée au classement, ton identifiant anonyme et les statistiques associées. Les données utilisées par Google AdMob pour la publicité relèvent des règles de Google ; tu peux réinitialiser ou supprimer ton identifiant publicitaire dans les réglages du téléphone. Les reçus d\'achat restent chez l\'App Store ou Google Play conformément à la loi.']]},
+pt:{n:'Português',t:'Excluir seus dados',d:'Última atualização: 25 de dezembro de 2026',s:[['Dados no seu aparelho','Seu progresso, moedas, personagens, configurações, apelido e lista de amigos ficam salvos apenas no seu celular. Ao apagar o jogo, tudo é removido na hora.'],['Pedir a exclusão dos dados do servidor','Você joga sem conta, então não há conta para excluir. Para excluir seu apelido e troféus do ranking, seu ID anônimo de jogador da Unity e as estatísticas anônimas de uso, escreva para <span class="mail">'+MAIL+'</span> com o assunto "Exclusão de dados". Informar seu código de amigo (por exemplo NOME#12345) nos ajuda a encontrar você.'],['O que é excluído e em quanto tempo','Em até 30 dias excluímos seu registro no ranking, seu ID anônimo e as estatísticas ligadas a ele. Os dados que o Google AdMob usa para anúncios seguem as políticas do Google; você pode redefinir ou excluir seu ID de publicidade nas configurações do celular. Os registros de compra ficam com a App Store ou o Google Play por exigência legal.']]},
+it:{n:'Italiano',t:'Elimina i tuoi dati',d:'Ultimo aggiornamento: 25 dicembre 2026',s:[['Dati sul tuo dispositivo','Progressi, monete, personaggi, impostazioni, soprannome e lista amici sono salvati solo sul tuo telefono. Eliminando il gioco vengono cancellati subito.'],['Richiedere la cancellazione dei dati sul server','Giochi senza account, quindi non c\'è un account da eliminare. Per far cancellare soprannome e trofei dalla classifica, il tuo ID giocatore Unity anonimo e le statistiche d\'uso anonime, scrivi a <span class="mail">'+MAIL+'</span> con oggetto "Cancellazione dati". Indicare il tuo codice amico (ad esempio NOME#12345) ci aiuta a trovarti.'],['Cosa viene cancellato e in quanto tempo','Entro 30 giorni cancelliamo la tua voce in classifica, il tuo ID anonimo e le statistiche collegate. I dati che Google AdMob usa per la pubblicità seguono le norme di Google; puoi reimpostare o eliminare l\'ID pubblicità nelle impostazioni del telefono. Le ricevute d\'acquisto restano presso App Store o Google Play per obbligo di legge.']]},
+id:{n:'Indonesia',t:'Hapus datamu',d:'Terakhir diperbarui: 25 Desember 2026',s:[['Data di perangkatmu','Progres, koin, karakter, pengaturan, nama panggilan, dan daftar temanmu hanya disimpan di ponselmu. Menghapus game langsung menghapus semuanya.'],['Minta penghapusan data server','Kamu bermain tanpa akun, jadi tidak ada akun yang perlu dihapus. Untuk menghapus nama panggilan dan piala di peringkat, ID pemain Unity anonim, dan statistik penggunaan anonim, kirim email ke <span class="mail">'+MAIL+'</span> dengan subjek "Penghapusan data". Sertakan kode temanmu (misalnya NAMA#12345) agar kami mudah menemukanmu.'],['Apa yang dihapus dan berapa lama','Dalam 30 hari kami menghapus entri peringkat, ID anonim, dan statistik yang terkait. Data yang digunakan Google AdMob untuk iklan mengikuti kebijakan Google; kamu bisa mereset atau menghapus ID iklan di pengaturan ponsel. Catatan pembelian tetap di App Store atau Google Play sesuai hukum.']]},
+};
+const order=['tr','en','de','es','fr','pt','it','id'];
+const bar=document.getElementById('langs'),doc=document.getElementById('doc');
+function show(k){
+  if(!L[k])k='en';
+  const p=L[k];
+  document.documentElement.lang=k;
+  document.getElementById('t').textContent=p.t;
+  doc.innerHTML=p.s.map(([h,b])=>'<h2>'+h+'</h2><p>'+b+'</p>').join('')+'<p class="date">'+p.d+'</p>';
+  for(const b of bar.children)b.setAttribute('aria-pressed',b.dataset.k===k);
+}
+bar.innerHTML=order.map(k=>'<button type="button" data-k="'+k+'">'+L[k].n+'</button>').join('');
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.k)}catch(_){location.hash=b.dataset.k}show(b.dataset.k)});
+function initial(){const h=location.hash.slice(1);if(L[h])return h;const n=(navigator.language||'en').slice(0,2);return L[n]?n:'en'}
+window.addEventListener('hashchange',()=>show(initial()));
+show(initial());
+}
+</script>
+</body>
+</html>
