@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yastık Savaşı · İndir</title>
+<meta property="og:title" content="Yastık Savaşı: 2 Kişilik Online Oyun">
+<meta property="og:description" content="Arkadaşınla online yastık savaşı. App Store ve Google Play'de ücretsiz.">
+<meta property="og:image" content="https://pillowbrawl.com/img/og_tr.jpg">
+<link rel="icon" href="/img/icon.jpg">
+<script>
+// Akıllı link: iPhone/iPad -> App Store, Android -> Google Play, bilgisayar -> iki düğme.
+// İsteğe bağlı kaynak etiketi: /indir/?s=sayfaadi  (Google Play'e utm_source olarak gider)
+(function () {
+  var IOS = 'https://apps.apple.com/app/id6839487394';
+  var AND = 'https://play.google.com/store/apps/details?id=com.pillowbrawl.game';
+  var s = (new URLSearchParams(location.search).get('s') || '').replace(/[^a-zA-Z0-9_]/g, '').slice(0, 40);
+  if (s) AND += '&referrer=' + encodeURIComponent('utm_source=' + s + '&utm_medium=link');
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var and = /Android/i.test(ua);
+  window.__links = { ios: IOS, and: AND, go: ios ? IOS : and ? AND : '' };
+  if (window.__links.go) location.replace(window.__links.go);
+})();
+</script>
+<style>
+@font-face{font-family:AB;src:url(/fonts/ArchivoBlack-Regular.ttf)}
+@font-face{font-family:PB;src:url(/fonts/Poppins-Bold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 20%,#3a2380,#170f38 70%);color:#fff6ea;font-family:PB,system-ui,sans-serif;text-align:center;padding:24px}
+main{max-width:420px;width:100%}
+img{width:132px;height:132px;border-radius:30px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+h1{font-family:AB,system-ui,sans-serif;font-size:34px;margin:22px 0 8px;color:#ffd23c}
+p{font-size:16px;opacity:.9;margin-bottom:26px}
+a.b{display:block;padding:17px 20px;margin:12px 0;border-radius:18px;font-size:18px;text-decoration:none;color:#170f38;background:#ffd23c;box-shadow:0 6px 0 #c79a12}
+a.b.p{background:#ff4f9a;color:#fff;box-shadow:0 6px 0 #b42a66}
+small{display:block;margin-top:18px;opacity:.65;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <img src="/img/icon.jpg" alt="Yastık Savaşı">
+  <h1>YASTIK SAVAŞI</h1>
+  <p id="t">Mağaza açılıyor… Açılmazsa aşağıdan seç.</p>
+  <a class="b" id="ios" href="https://apps.apple.com/app/id6839487394">App Store'dan indir</a>
+  <a class="b p" id="and" href="https://play.google.com/store/apps/details?id=com.pillowbrawl.game">Google Play'den indir</a>
+  <small>Ücretsiz · iPhone ve Android</small>
+</main>
+<script>
+if (window.__links) {
+  document.getElementById('ios').href = window.__links.ios;
+  document.getElementById('and').href = window.__links.and;
+  if (!window.__links.go) document.getElementById('t').textContent = 'Telefonuna göre mağazayı seç.';
+}
+if (!/^tr/i.test(navigator.language || 'tr')) {
+  document.getElementById('t').textContent = window.__links && window.__links.go ? 'Opening the store… If it does not open, choose below.' : 'Choose your store.';
+  document.getElementById('ios').textContent = 'Download on the App Store';
+  document.getElementById('and').textContent = 'Get it on Google Play';
+  document.querySelector('small').textContent = 'Free · iPhone and Android';
+  document.querySelector('h1').textContent = 'PILLOW BRAWL';
+}
+</script>
+</body>
+</html>
