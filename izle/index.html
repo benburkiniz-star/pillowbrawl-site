@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yastık Savaşı · Videoyu izle</title>
+<meta property="og:title" content="Yastık Savaşı YouTube'da">
+<meta property="og:description" content="Videoyu YouTube'da izle, beğen ve yorum yaz.">
+<meta property="og:image" content="https://pillowbrawl.com/img/og_tr.jpg">
+<link rel="icon" href="/img/icon.jpg">
+<script>
+// Akıllı video linki: telefonda YouTube uygulamasını açmayı dener (Instagram içinden de), açılmazsa düğmeler kalır.
+// Başka video için: /izle/?v=VIDEO_KIMLIGI
+(function () {
+  var v = (new URLSearchParams(location.search).get('v') || '');
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v)) v = 'rs5trQ3NuNY';
+  var WEB = 'https://www.youtube.com/watch?v=' + v;
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var and = /Android/i.test(ua);
+  var APP = ios ? 'youtube://www.youtube.com/watch?v=' + v
+          : and ? 'intent://www.youtube.com/watch?v=' + v + '#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end'
+          : '';
+  window.__v = { web: WEB, app: APP };
+  if (!APP) { location.replace(WEB); return; }          // bilgisayar: doğrudan YouTube
+  try { location.href = APP; } catch (e) {}              // telefon: uygulamayı açmayı dene
+})();
+</script>
+<style>
+@font-face{font-family:AB;src:url(/fonts/ArchivoBlack-Regular.ttf)}
+@font-face{font-family:PB;src:url(/fonts/Poppins-Bold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 20%,#3a2380,#170f38 70%);color:#fff6ea;font-family:PB,system-ui,sans-serif;text-align:center;padding:24px}
+main{max-width:420px;width:100%}
+img{width:132px;height:132px;border-radius:30px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+h1{font-family:AB,system-ui,sans-serif;font-size:30px;margin:22px 0 8px;color:#ffd23c}
+p{font-size:16px;opacity:.9;margin-bottom:26px}
+a.b{display:block;padding:17px 20px;margin:12px 0;border-radius:18px;font-size:18px;text-decoration:none;color:#fff;background:#ff4f9a;box-shadow:0 6px 0 #b42a66}
+a.b.s{background:#ffffff1f;box-shadow:none;border:2px solid #ffffff40;font-size:16px}
+small{display:block;margin-top:18px;opacity:.65;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <img src="/img/icon.jpg" alt="Yastık Savaşı">
+  <h1>VİDEOYU İZLE</h1>
+  <p id="t">YouTube açılıyor… Açılmazsa aşağıdaki düğmeye dokun.</p>
+  <a class="b" id="app" href="https://www.youtube.com/watch?v=rs5trQ3NuNY">YouTube uygulamasında aç</a>
+  <a class="b s" id="web" href="https://www.youtube.com/watch?v=rs5trQ3NuNY">Tarayıcıda aç</a>
+  <small id="s">İzle · Beğen · Yorum yaz</small>
+</main>
+<script>
+if (window.__v) {
+  document.getElementById('app').href = window.__v.app || window.__v.web;
+  document.getElementById('web').href = window.__v.web;
+}
+if (!/^tr/i.test(navigator.language || 'tr')) {
+  document.title = 'Pillow Brawl · Watch the video';
+  document.querySelector('h1').textContent = 'WATCH THE VIDEO';
+  document.getElementById('t').textContent = 'Opening YouTube… If it does not open, tap the button below.';
+  document.getElementById('app').textContent = 'Open in the YouTube app';
+  document.getElementById('web').textContent = 'Open in browser';
+  document.getElementById('s').textContent = 'Watch · Like · Comment';
+}
+</script>
+</body>
+</html>
